@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DANA</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+.container {
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #020617;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 30px rgba(0,255,255,0.25);
+}
+
+h2 {
+  text-align: center;
+  color: #00d4ff;
+}
+
+.balance {
+  font-size: 28px;
+  text-align: center;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  background: #00d4ff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.loader {
+  margin: 20px auto;
+  width: 55px;
+  height: 55px;
+  border: 6px solid #1e293b;
+  border-top: 6px solid #00d4ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: none;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.small {
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="card" id="step1">
+    <h2>DANA</h2>
+    <p>Saldo Anda</p>
+    <div class="balance">Rp 5.250.000</div>
+    <button onclick="claim()">Tarik Saldo</button>
+    <p class="small">Transaksi aman & terenkripsi</p>
+  </div>
+
+  <div class="card" id="step2" style="display:none;text-align:center;">
+    <h2>Memproses...</h2>
+    <div class="loader" style="display:block;"></div>
+    <p>Mohon tunggu</p>
+  </div>
+</div>
+
+<script>
+function claim() {
+  document.getElementById("step1").style.display = "none";
+  document.getElementById("step2").style.display = "block";
+
+  setTimeout(() => {
+    document.querySelector("#step2 h2").innerText = "Memverifikasi akun...";
+  }, 2000);
+
+  setTimeout(() => {
+    document.querySelector("#step2 h2").innerText = "Mengirim saldo...";
+  }, 3500);
+
+  setTimeout(() => {
+    document.body.innerHTML = `
+      <div style="text-align:center;padding-top:40vh;">
+        <h1>🤡 PRANK!</h1>
+        <p>Saldo palsu kok dipercaya 😭</p>
+      </div>
+    `;
+  }, 5000);
+}
+</script>
+</body>
+</html>
